@@ -711,12 +711,12 @@
   <p class="fbrand">Ancestralia</p>
   <p>Álbum conceptual de Javier Rubio · Doce composiciones · Raíces — Migraciones — Encuentros — Nova Ancestralia</p>
   <p class="fsocial"><a href="https://www.instagram.com/javierrubio_inedit" target="_blank" rel="noopener" aria-label="Instagram de Javier Rubio: @javierrubio_inedit"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.15" fill="currentColor" stroke="none"/></svg>@javierrubio_inedit</a></p>
-  <p>La música suena desde YouTube: vídeos del <a href="https://youtube.com/@inedit-music" target="_blank" rel="noopener">canal del autor</a> cuando el tema tiene vídeo propio, y de la <a href="https://youtube.com/playlist?list=OLAK5uy_mGTU3evU5lqQ050Twn6yLC7jr8lElFS0s&si=wINXPa1GmM-w7eB3" target="_blank" rel="noopener">lista oficial del álbum</a> en los demás casos. El álbum completo, también en <a href="https://open.spotify.com/album/0h66VYMTglXQpvGmgoTW8b" target="_blank" rel="noopener">Spotify</a>.</p>
+  <p>La música suena aquí mismo, desde el reproductor inferior, con el audio del álbum alojado en esta web. Y cada ficha conserva su acceso a YouTube: vídeos del <a href="https://youtube.com/@inedit-music" target="_blank" rel="noopener">canal del autor</a> cuando el tema tiene vídeo propio, y de la <a href="https://youtube.com/playlist?list=OLAK5uy_mGTU3evU5lqQ050Twn6yLC7jr8lElFS0s&si=wINXPa1GmM-w7eB3" target="_blank" rel="noopener">lista oficial del álbum</a> en los demás casos. El álbum completo, también en <a href="https://open.spotify.com/album/0h66VYMTglXQpvGmgoTW8b" target="_blank" rel="noopener">Spotify</a>.</p>
 </footer>
 
 <!-- ============ PLAYER ============ -->
 <div class="player" role="region" aria-label="Reproductor de Ancestralia">
-  <iframe id="ytAudio" class="yt-hidden" title="Audio de Ancestralia (YouTube)" src="about:blank" tabindex="-1" aria-hidden="true" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media"></iframe>
+  <audio id="barAudio" preload="metadata" style="display:none"></audio>
   <img class="cover" id="pCover" src="assets/portada.jpg" alt="Portada de Ancestralia" title="Ir a la ficha de la canción" />
   <div class="now">
     <b id="pTitle">Ancestralia</b>
@@ -750,68 +750,68 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ================= DATA ================= */
 var SONGS = [
- { yt:"hdOFMyl3OMc", vsrc:"lista", title:"Ancestralia", phase:"I · El origen", phaseName:"Ancestralia — el origen", territory:"El umbral de todos los territorios",
-   color:"#e8c987", glyph:"A", root:196.00, scale:[0,2,4,7,9], tempo:3400, dur:286, wave:"triangle",
+ { yt:"hdOFMyl3OMc", vsrc:"lista", title:"Ancestralia", src:"audio/01-ancestralia.mp3", phase:"I · El origen", phaseName:"Ancestralia — el origen", territory:"El umbral de todos los territorios",
+   color:"#e8c987", glyph:"A", root:196.00, scale:[0,2,4,7,9], tempo:3400, dur:285, wave:"triangle",
    desc:["La puerta de entrada al álbum y a esta instalación: una declaración de intenciones. «Ancestralia» es la llave del disco —su manual de iniciación— y nombra el territorio interior del que parte todo el viaje: la certeza de que no somos un comienzo, sino una continuación.",
          "Algo de tronco también tiene: de sus motivos y paisajes nacen ecos que atraviesan el álbum, y el tema final, «Nova Ancestralia», es una evolución directa de los motivos y paisajes que aquí se definen por primera vez. El tema se abre con una serie de frases —en los diferentes idiomas de cada región— que resumen esa declaración:"],
    versesLabel:"Las frases de apertura",
    verses:"Escucha... dentro de ti hablan siglos.\nSomos hijos de muchas costas y de un solo mar.\nSomos la chispa distante que aún ilumina tu noche.\nEn cada gesto pequeño respira la memoria de lo que heredamos.\nHonrar a quienes fueron es reconocer el camino que nos abrieron.\nLas historias de nuestros antepasados son huellas que aún nos guían.\nAncestralia empieza cuando cierras los ojos.",
    conn:[1,3,11] },
- { yt:"YvA5iTDe8KM", vsrc:"canal", title:"Aljamía", phase:"IV · Los encuentros", phaseName:"Encuentros", territory:"España · al-Ándalus y el norte de África",
-   color:"#d99a4e", glyph:"ع", root:146.83, scale:[0,1,4,5,7,8,11], tempo:2600, dur:298, wave:"sine", img:"assets/aljamia.jpg",
+ { yt:"YvA5iTDe8KM", vsrc:"canal", title:"Aljamía", src:"audio/02-aljamia.mp3", phase:"IV · Los encuentros", phaseName:"Encuentros", territory:"España · al-Ándalus y el norte de África",
+   color:"#d99a4e", glyph:"ع", root:146.83, scale:[0,1,4,5,7,8,11], tempo:2600, dur:299, wave:"sine", img:"assets/aljamia.jpg",
    imgCap:"Ilustración oficial de «Aljamía»: músicos en un patio andalusí",
    desc:["La aljamía era la forma de escritura de la lengua romance con caracteres árabes. Esta composición celebra exactamente eso: dos mundos que aprenden a leerse el uno en el otro.",
          "Un patio andalusí al anochecer —laúd, guitarra, violín, flauta, percusión— sirve de imagen a un encuentro que no borra las diferencias: las pone a tocar juntas."],
    conn:[0,5,9] },
- { yt:"_ejbOd1HYhQ", vsrc:"lista", title:"Mareas cruzadas", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"El Atlántico · Portugal y Bretaña",
-   color:"#57c7b2", glyph:"≈", root:174.61, scale:[0,2,3,7,9], tempo:3000, dur:214, wave:"sine",
+ { yt:"_ejbOd1HYhQ", vsrc:"lista", title:"Mareas cruzadas", src:"audio/03-mareas-cruzadas.mp3", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"El Atlántico · Portugal y Bretaña",
+   color:"#57c7b2", glyph:"≈", root:174.61, scale:[0,2,3,7,9], tempo:3000, dur:213, wave:"sine",
    desc:["Un tema muy dinámico que fusiona los ritmos cubanos con la música celta y el jazz latino, como el choque de las olas: golpes de mar, aguas que se mezclan y crean algo nuevo, sin que ninguna deje de tener su propio carácter."],
    conn:[8,9,6] },
- { yt:"paVNcsC5gFE", vsrc:"lista", title:"La línea de la vida", phase:"II · Las raíces", phaseName:"Raíces", territory:"La genealogía · la memoria familiar",
+ { yt:"paVNcsC5gFE", vsrc:"lista", title:"La línea de la vida", src:"audio/04-la-linea-de-la-vida.mp3", phase:"II · Las raíces", phaseName:"Raíces", territory:"La genealogía · la memoria familiar",
    color:"#a8c686", glyph:"§", root:164.81, scale:[0,2,4,5,9], tempo:3600, dur:215, wave:"triangle",
    desc:["Una sola línea que se bifurca sin romperse nunca: padres, abuelos, bisabuelos… «La línea de la vida» dibuja el árbol genealógico como lo que es, una partitura de nombres que nos precede.",
          "Es la composición más íntima del álbum: la memoria familiar y genética convertida en melodía que se hereda de variación en variación."],
    versesLabel:"La idea que lo atraviesa",
    verses:"Cada decisión bifurca el camino: lo que se elige en una vida no se queda en ella; atraviesa el tiempo y dibuja el porvenir de las generaciones que vienen detrás.",
    conn:[0,4,10] },
- { yt:"MV-1q7BgPjg", vsrc:"canal", title:"Racó de món", phase:"II · Las raíces", phaseName:"Raíces", territory:"El Mediterráneo · Cataluña",
+ { yt:"MV-1q7BgPjg", vsrc:"canal", title:"Racó de món", src:"audio/05-raco-de-mon.mp3", phase:"II · Las raíces", phaseName:"Raíces", territory:"El Mediterráneo · Cataluña",
    color:"#c9a86a", glyph:"R", root:220.00, scale:[0,2,4,7,9], tempo:3300, dur:242, wave:"sine",
    desc:["«Racó de món» es una rumba catalana mediterránea, luminosa y orgánica, con sabor callejero y urbano, heredera de la tradición rumbera pero con un toque muy actual.",
          "Habla de ese rincón junto al mar —ese lugar pequeño y concreto, un pueblo, una calle, una casa, que sin embargo contiene el universo entero de quien lo habita—, la plaza y la gente que te llama por tu nombre, celebrando que para ser feliz no hace falta mucho: un poco de sol, el sonido de las olas y un lugar donde poder decir «de aquí soy yo».",
          "Frente a los grandes desplazamientos del álbum, esta pieza defiende la raíz quieta: quedarse también es una forma de viajar hacia dentro."],
    conn:[3,10,5] },
- { yt:"nm8tJpW4PSs", vsrc:"lista", title:"Ha da passa' 'a nuttata", phase:"IV · Los encuentros", phaseName:"Encuentros", territory:"Italia · Nápoles",
-   color:"#e07a5f", glyph:"N", root:130.81, scale:[0,2,3,5,7,8,10], tempo:2900, dur:197, wave:"triangle",
+ { yt:"nm8tJpW4PSs", vsrc:"lista", title:"Ha da passa' 'a nuttata", src:"audio/06-ha-da-passa-a-nuttata.mp3", phase:"IV · Los encuentros", phaseName:"Encuentros", territory:"Italia · Nápoles",
+   color:"#e07a5f", glyph:"N", root:130.81, scale:[0,2,3,5,7,8,10], tempo:2900, dur:196, wave:"triangle",
    desc:["«Tiene que pasar la noche», dice el título en napolitano: la frase que se repite quien atraviesa un tiempo oscuro con la confianza de que amanecerá. Es una de las expresiones más queridas de la cultura partenopea.",
          "La composición habita esa noche larga —la de las despedidas y las esperas— y la atraviesa sin prisa, hasta la primera luz."],
    conn:[1,6,10] },
- { yt:"jLGME80LCFE", vsrc:"canal", title:"Maletas de cartón", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"España · la emigración",
-   color:"#b08968", glyph:"M", root:155.56, scale:[0,2,3,7,8], tempo:3100, dur:257, wave:"sine",
+ { yt:"jLGME80LCFE", vsrc:"canal", title:"Maletas de cartón", src:"audio/07-maletas-de-carton.mp3", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"España · la emigración",
+   color:"#b08968", glyph:"M", root:155.56, scale:[0,2,3,7,8], tempo:3100, dur:249, wave:"sine",
    desc:["Antes de las maletas con ruedas hubo maletas de cartón atadas con cuerda. En ellas cupo la vida entera de millones de personas que se marcharon a buscar trabajo y futuro lejos de casa.",
          "Esta es la composición de las despedidas en la estación y del peso exacto de lo que se lleva: poco equipaje, toda la memoria."],
    conn:[2,8,5] },
- { yt:"aKugHMzE-sQ", vsrc:"lista", title:"Anaoudek", phase:"II · Las raíces", phaseName:"Raíces", territory:"Bretaña",
+ { yt:"aKugHMzE-sQ", vsrc:"lista", title:"Anaoudek", src:"audio/08-anaoudek.mp3", phase:"II · Las raíces", phaseName:"Raíces", territory:"Bretaña",
    color:"#7fb5a3", glyph:"B", root:185.00, scale:[0,2,3,7,9], tempo:3200, dur:180, wave:"triangle",
    desc:["«Anaoudek», es una palabra bretona que significa literalmente «estar agradecido». Y eso es exactamente esta composición: un pequeño reconocimiento, un agradecimiento al esfuerzo y a las generaciones que nos precedieron.",
          "Suena como una especie de plegaria hacia el cielo —en sentido figurado: hacia el sitio donde residan los nuestros—, una manera de dar las gracias a quienes abrieron el camino antes de que llegáramos nosotros.",
          "Sin su esfuerzo, su entrega y su memoria, no seríamos lo que somos hoy."],
    conn:[8,2,3] },
- { yt:"Of0n99bVxLo", vsrc:"lista", title:"Praias de mil areias / Iroise", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"Portugal · Ericeira y el mar de Iroise, Bretaña",
-   color:"#4fa8c9", glyph:"P", root:196.00, scale:[0,2,4,7,11], tempo:2800, dur:474, wave:"sine",
+ { yt:"Of0n99bVxLo", vsrc:"lista", title:"Praias de mil areias / Iroise", src:"audio/09-praias-de-mil-areias-iroise.mp3", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"Portugal · Ericeira y el mar de Iroise, Bretaña",
+   color:"#4fa8c9", glyph:"P", root:196.00, scale:[0,2,4,7,11], tempo:2800, dur:473, wave:"sine",
    desc:["Es una canción en portugués, un homenaje a los emigrantes que partieron \"a hacer las Américas\": la mirada seria hacia la estela del barco, el pañuelo quieto en la mano, la tierra que se aleja.",
          "El sonido de las olas da paso a Iroise, el mar situado en el extremo occidental de la Bretaña francesa, considerado uno de los mares más peligrosos de Europa debido a sus fuertes corrientes de marea. Un lamento con aire celta que suena a salitre, viento helado y vigilia interminable frente a las aguas indómitas del mar de Iroise."],
    conn:[2,7,9] },
- { yt:"m1226wpqrqI", vsrc:"canal", title:"Frases de agua y sal", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"El Atlántico · rumbo a Cuba",
-   color:"#6ec1d8", glyph:"S", root:174.61, scale:[0,2,4,5,9], tempo:3400, dur:397, wave:"sine",
+ { yt:"m1226wpqrqI", vsrc:"canal", title:"Frases de agua y sal", src:"audio/10-frases-de-agua-y-sal.mp3", phase:"III · Las migraciones", phaseName:"Migraciones", territory:"El Atlántico · rumbo a Cuba",
+   color:"#6ec1d8", glyph:"S", root:174.61, scale:[0,2,4,5,9], tempo:3400, dur:398, wave:"sine",
    desc:["Cada estela es un verso que no se repite,<br>un pensamiento que al mar se deja caer,<br>una confidencia entre viento y oleaje<br>que se borra antes de acabar de nacer.",
          "Diario líquido sin archivo posible,<br>caligrafía de espuma que no deja señal,<br>capítulos breves de una existencia,<br>escritos en Frases de agua y sal."],
    conn:[2,8,1] },
- { yt:"7lkPZ1HfuD0", vsrc:"lista", title:"S'esvaeix", phase:"V · La transformación", phaseName:"Transformación", territory:"El Mediterráneo · la puesta de sol y la memoria",
-   color:"#b8a9d9", glyph:"S", root:233.08, scale:[0,2,3,7,10], tempo:3800, dur:241, wave:"sine",
+ { yt:"7lkPZ1HfuD0", vsrc:"lista", title:"S'esvaeix", src:"audio/11-sesvaeix.mp3", phase:"V · La transformación", phaseName:"Transformación", territory:"El Mediterráneo · la puesta de sol y la memoria",
+   color:"#b8a9d9", glyph:"S", root:233.08, scale:[0,2,3,7,10], tempo:3800, dur:240, wave:"sine",
    desc:["Un tema tranquilo y reflexivo, de atmósfera mediterránea. En catalán, «s'esvaeix» significa «se desvanece», y la pieza nace de las puestas de sol: ese instante en que la luz no desaparece de golpe, sino que se retira poco a poco, tiñendo el mar y el cielo antes de irse.",
          "La puesta de sol es aquí la metáfora de la memoria que se desvanece: los rostros, las lenguas y los oficios no se pierden en un día, sino atardecer a atardecer. Y sin embargo, cada ocaso deja su color en quien lo mira: lo que se desvanece en una generación reaparece, transformado, en la siguiente."],
    conn:[4,5,11] },
- { yt:"a4rhU5Rl_5M", vsrc:"lista", title:"Nova Ancestralia", phase:"V · El renacimiento", phaseName:"Nova Ancestralia — el futuro", territory:"El horizonte · todos los territorios",
+ { yt:"a4rhU5Rl_5M", vsrc:"lista", title:"Nova Ancestralia", src:"audio/12-nova-ancestralia.mp3", phase:"V · El renacimiento", phaseName:"Nova Ancestralia — el futuro", territory:"El horizonte · todos los territorios",
    color:"#e8c987", glyph:"✦", root:196.00, scale:[0,2,4,7,9,11], tempo:2700, dur:377, wave:"triangle",
    desc:["Nova Ancestralia parte con los mismos motivos del primer tema del disco, pero pronto evoluciona y crece abriéndose hacia nuevos caminos: las raíces se transforman en ramas nuevas y el viaje continúa. La pieza fusiona influencias mediterráneas y percusiones tradicionales del norte de África con la energía del rock progresivo andaluz; hacia la mitad del recorrido irrumpe una sección de cuerdas —evocando el sonido de las orquestas árabes (firqat)— que impulsa la intensidad hasta el clímax, antes de que las últimas notas devuelvan la música a su cauce inicial reposado."],
    conn:[0,10,2] }
@@ -1089,180 +1089,93 @@ function openPlace(idx, scroll){
   if(scroll !== false) mapPanel.scrollIntoView({behavior: reduced?"auto":"smooth", block:"nearest"});
 }
 
-/* ================= YOUTUBE AUDIO (persistent, in the bar) =================
-   Priority per the author: if a song has a video on his own channel
-   (Inedit-Music), that video is used; otherwise, the video from the
-   official album playlist. Each SONGS entry carries its chosen video
-   in .yt and its source in .vsrc.
-   Playback is AUDIO ONLY and lives entirely inside the bottom bar:
-   a single small hidden embed plays the sound while the visitor
-   keeps browsing — no video surface ever opens over the page, and
-   nothing in the bar can navigate or reload the page. Every (re)load
-   of the embed happens synchronously inside the visitor's tap, the
-   one pattern browsers honour for starting sound, and the bar trusts
-   that gesture instead of waiting for confirmation messages that
-   restricted in-app viewers drop (the old dead play). Pausing
-   unloads the embed and keeps the position; resuming restarts it
-   there, again inside the tap. */
-var playing = false, cur = 0, pollID = null;
-var embLoaded = false, embElapsed = 0, embLast = 0;
-var embConfirmed = false, embToken = 0, embWatch = null;
+/* ================= AUDIO (persistent, in the bar) =================
+   Hybrid playback (approved by the author, 2026-12-03): the bar plays
+   the album MP3s (192 kbps) hosted on this very site, so the music no
+   longer depends on YouTube embeds — which restricted in-app viewers
+   refuse to load. Each song's ficha keeps its YouTube access intact:
+   the author's own video when the song has one (SONGS[].vsrc "canal",
+   clickable thumbnail), otherwise the "Ver en YouTube" link to the
+   official album playlist (SONGS[].yt). Playback lives entirely
+   inside the bottom bar: one native <audio> element, no reloads. */
+var playing = false, cur = 0, loadedTrack = -1;
 var pTitle=document.getElementById("pTitle"), pPhase=document.getElementById("pPhase"),
     pFill=document.getElementById("pFill"), tCur=document.getElementById("tCur"), tDur=document.getElementById("tDur"),
     pPlayIcon=document.getElementById("pPlayIcon"), eq=document.getElementById("eq"), pBar=document.getElementById("pBar");
-var frame = document.getElementById("ytAudio");
+var audio = document.getElementById("barAudio");
 var pVolEl = document.getElementById("pVol");
 
-function fmt(sec){ sec=Math.max(0,Math.floor(sec||0)); return Math.floor(sec/60)+":"+("0"+(sec%60)).slice(-2); }
+function fmt(sec){ sec=Math.max(0,Math.floor(sec||0)); return Math.floor(sec/60)+":" + ("0"+(sec%60)).slice(-2); }
 function setPlayUI(){
   pPlayIcon.innerHTML = playing ? '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>' : '<path d="M8 5v14l11-7z"/>';
   eq.classList.toggle("on", playing);
   nodeEls.forEach(function(n,k){ n.classList.toggle("playing", playing && k===cur); });
 }
-function embedURL(id, autoplay, startAt){
-  var u = "https://www.youtube.com/embed/"+id+"?autoplay="+(autoplay?1:0)+"&rel=0&playsinline=1&modestbranding=1&enablejsapi=1";
-  if(startAt && startAt > 2) u += "&start="+Math.floor(startAt);
-  return u;
+function curDur(){ return (audio.duration && isFinite(audio.duration)) ? audio.duration : (SONGS[cur].dur || 0); }
+function paintProgress(){
+  var d = curDur(); if(d <= 0) return;
+  var t = Math.min(audio.currentTime || 0, d);
+  pFill.style.width = (t/d*100)+"%";
+  pBar.setAttribute("aria-valuenow", Math.round(t/d*100));
+  tCur.textContent = fmt(t); tDur.textContent = fmt(d);
 }
-function embPosition(){
-  return playing ? embElapsed + (Date.now() - embLast)/1000 : embElapsed;
-}
-function armWatchdog(){
-  if(embWatch) clearTimeout(embWatch);
-  var token = ++embToken;
-  embWatch = setTimeout(function(){
-    if(token !== embToken || embConfirmed || !embLoaded) return;
-    /* The embed never confirmed it is alive: restricted in-app
-       viewers refuse YouTube iframes altogether. Stop pretending,
-       unload the dead frame and say so inside the bar itself. */
-    frame.src = "about:blank";
-    embLoaded = false; playing = false;
-    pPhase.textContent = "Este visor no carga el audio · En la ficha, «Ver en YouTube»";
-    setPlayUI();
-  }, 9000);
-}
-function startEmbed(i, autoplay, startAt){
-  cur = i;
-  embLoaded = true; embConfirmed = false;
-  embElapsed = startAt || 0; embLast = Date.now();
-  playing = !!autoplay;
-  frame.src = embedURL(SONGS[i].yt, autoplay, startAt);
-  if(!pollID) pollID = setInterval(tick, 500);
-  if(autoplay) armWatchdog(); else embToken++;
-  setPlayUI();
-}
-function pauseEmbed(){
-  embElapsed = embPosition();
-  embToken++; if(embWatch) clearTimeout(embWatch);
-  frame.src = "about:blank";
-  embLoaded = false; embConfirmed = false;
-  playing = false;
-  setPlayUI();
-}
-function sendCmd(func, args){
-  if(!frame.contentWindow) return;
-  try { frame.contentWindow.postMessage(JSON.stringify({event:"command", func:func, args:args || []}), "https://www.youtube.com"); } catch(e){}
-}
-function applyVolume(){
-  var v = parseInt(pVolEl.value, 10);
-  if(isNaN(v) || !embConfirmed) return;
-  if(v <= 0) sendCmd("mute");
-  else { sendCmd("unMute"); sendCmd("setVolume", [v]); }
-}
-pVolEl.addEventListener("input", applyVolume);
-/* The embed announces itself once the real YouTube player is
-   running; an error page inside a restricted viewer never does.
-   Its state messages also keep the bar honest: they correct the
-   position clock and advance the album when a track truly ends. */
-window.addEventListener("message", function(ev){
-  if(!frame.contentWindow || ev.source !== frame.contentWindow) return;
-  if(typeof ev.data !== "string") return;
-  var d; try { d = JSON.parse(ev.data); } catch(e){ return; }
-  if(d.event === "onReady"){
-    embConfirmed = true;
-    if(embWatch) clearTimeout(embWatch);
-    applyVolume();
-    return;
-  }
-  if(d.event === "infoDelivery" && d.info && embLoaded){
-    /* Any state report proves the player is alive, not just
-       onReady: the watchdog must never kill a track that is
-       actually playing. */
-    if(!embConfirmed){ embConfirmed = true; if(embWatch) clearTimeout(embWatch); }
-    if(typeof d.info.currentTime === "number"){
-      embElapsed = d.info.currentTime; embLast = Date.now();
-    }
-    if(d.info.playerState === 0){ playTrack((cur+1)%12, true); }
-    else if(d.info.playerState === 1 && !playing){ playing = true; embLast = Date.now(); setPlayUI(); }
-    else if(d.info.playerState === 2 && playing){ playing = false; setPlayUI(); }
-  }
-});
-frame.addEventListener("load", function(){
-  if(frame.src.indexOf("youtube.com/embed") === -1) return;
-  try { frame.contentWindow.postMessage('{"event":"listening","id":"ytAudio","channel":"widget"}', "https://www.youtube.com"); } catch(e){}
-});
-function tick(){
-  if(!embLoaded) return;
-  var dur = SONGS[cur].dur || 0;
-  if(dur <= 0) return;
-  var pos = embPosition();
-  var t = Math.min(pos, dur);
-  pFill.style.width = (t/dur*100)+"%";
-  pBar.setAttribute("aria-valuenow", Math.round(t/dur*100));
-  tCur.textContent = fmt(t); tDur.textContent = fmt(dur);
-  /* No auto-advance from this clock: it starts counting the moment
-     the embed is told to load — seconds before the sound actually
-     begins (player load + buffering) — and SONGS[].dur is only a
-     hand-written table of estimates. Advancing on it cut every
-     track short by that margin. A track now ends only when the
-     embed itself reports its real "ended" state (playerState 0,
-     in the message listener above), so each song plays in full;
-     this clock only paints the progress bar. */
+function loadTrack(i){
+  cur = i; loadedTrack = i;
+  audio.src = SONGS[i].src;
+  audio.load();
 }
 function playTrack(i, autoplay){
-  cur = i;
   var s = SONGS[i];
+  if(i !== loadedTrack) loadTrack(i); else cur = i;
   pTitle.textContent = s.title;
-  pPhase.textContent = (i+1) + "/12 · " + s.phase.split("·")[1].trim();
+  pPhase.textContent = (i+1) + "/12 \u00b7 " + s.phase.split("\u00b7")[1].trim();
   document.documentElement.style.setProperty("--accent", s.color);
   pFill.style.width = "0%"; tCur.textContent = "0:00"; tDur.textContent = fmt(s.dur);
   if(currentView !== i) openSong(i, false);
   nodeEls.forEach(function(n,k){ n.classList.toggle("active", k===i); });
   chipEls.forEach(function(c,k){ c.classList.toggle("active", k===i); });
-  if(autoplay) startEmbed(i, true, 0);
-  else if(embLoaded) startEmbed(i, false, 0);
-  else { embElapsed = 0; embLast = Date.now(); }
+  if(autoplay){ var pr = audio.play(); if(pr && pr.catch) pr.catch(function(){}); }
   setPlayUI();
 }
 function togglePlay(){
-  if(playing){ pauseEmbed(); return; }
+  if(playing){ audio.pause(); return; }
   /* If the visitor is reading another song's ficha, the bar plays
      that song — the one its title announces — not a stale track. */
   if(currentView !== cur){ playTrack(currentView, true); return; }
-  /* Start (or resume) synchronously inside the tap, so the browser
-     grants the embed autoplay with sound. */
-  startEmbed(cur, true, embElapsed);
+  if(loadedTrack !== cur) loadTrack(cur);
+  var pr = audio.play(); if(pr && pr.catch) pr.catch(function(){});
 }
+audio.addEventListener("play", function(){ playing = true; setPlayUI(); });
+audio.addEventListener("pause", function(){ playing = false; setPlayUI(); });
+audio.addEventListener("ended", function(){ playTrack((cur+1)%12, true); });
+audio.addEventListener("timeupdate", paintProgress);
+audio.addEventListener("loadedmetadata", paintProgress);
+audio.addEventListener("error", function(){
+  if(loadedTrack < 0) return;
+  playing = false; setPlayUI();
+  pPhase.textContent = "No se pudo cargar el audio \u00b7 En la ficha, \u00abVer en YouTube\u00bb";
+});
+function applyVolume(){ var v = parseInt(pVolEl.value, 10); if(!isNaN(v)) audio.volume = v/100; }
+pVolEl.addEventListener("input", applyVolume);
+applyVolume();
 document.getElementById("pPlay").addEventListener("click", togglePlay);
-document.getElementById("pPrev").addEventListener("click", function(){ playTrack((cur+11)%12, playing); });
-document.getElementById("pNext").addEventListener("click", function(){ playTrack((cur+1)%12, playing); });
+document.getElementById("pPrev").addEventListener("click", function(){ var was = playing || !audio.paused; playTrack((cur+11)%12, was); });
+document.getElementById("pNext").addEventListener("click", function(){ var was = playing || !audio.paused; playTrack((cur+1)%12, was); });
 document.getElementById("heroPlay").addEventListener("click", function(){ playTrack(0, true); });
 document.getElementById("novaPlay").addEventListener("click", function(){ playTrack(11, true); });
 document.getElementById("pCover").addEventListener("click", function(){ openSong(cur, true); });
 function seekTo(clientX){
-  if(!embLoaded) return;
+  var d = curDur(); if(d <= 0 || loadedTrack !== cur) return;
   var r = pBar.getBoundingClientRect();
   var ratio = Math.min(1, Math.max(0, (clientX - r.left)/r.width));
-  var d = SONGS[cur].dur || 0;
-  if(d > 0) startEmbed(cur, playing, ratio*d);
+  audio.currentTime = ratio*d;
+  paintProgress();
 }
 pBar.addEventListener("click", function(ev){ seekTo(ev.clientX); });
 pBar.addEventListener("keydown", function(ev){
-  if(!embLoaded) return;
-  var d = SONGS[cur].dur || 0;
-  if(d <= 0) return;
-  if(ev.key==="ArrowRight") startEmbed(cur, playing, Math.min(d, embPosition()+10));
-  if(ev.key==="ArrowLeft") startEmbed(cur, playing, Math.max(0, embPosition()-10));
+  var d = curDur(); if(d <= 0 || loadedTrack !== cur) return;
+  if(ev.key==="ArrowRight") audio.currentTime = Math.min(d, audio.currentTime+10);
+  if(ev.key==="ArrowLeft") audio.currentTime = Math.max(0, audio.currentTime-10);
 });
 
 /* ================= PARTICLE CANVASES ================= */
