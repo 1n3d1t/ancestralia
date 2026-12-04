@@ -312,6 +312,10 @@
   .map-panel h3{font-size:28px;margin-bottom:6px}
   .map-panel p{color:var(--ink-dim);font-weight:300;margin:0 0 16px;max-width:640px}
 
+  @media (max-width:760px){
+    .map-stage{border-width:1px;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+    .map-stage::before{display:none}
+  }
   /* ---------- historia / circular ---------- */
   .circle-phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:34px}
   .phase-card{border:1px solid var(--line-soft);border-radius:var(--radius);padding:24px 22px;background:var(--panel)}
@@ -552,11 +556,11 @@
   </div>
   <h1>Ancestralia</h1>
   <p class="author">Un álbum de Javier Rubio</p>
-  <p class="lede">Ninguno de nosotros es un punto de partida aislado. Somos el resultado de innumerables historias, generaciones, desplazamientos y encuentros. <em>Esto no es la página de un disco: es un lugar al que se entra.</em></p>
+  <p class="lede">Ninguno de nosotros es un punto de partida aislado. Somos el resultado de innumerables historias, generaciones, desplazamientos y encuentros. <em>Ancestralia es ese recorrido hecho música: doce canciones, seis territorios, un solo mar.</em></p>
   <div class="hero-cta">
     <a class="btn btn-solid" href="#universo">Entrar en el universo</a>
-    <button class="btn btn-ghost" id="heroPlay" type="button">▶ Comenzar la escucha</button>
-    <a class="btn btn-ghost btn-spotify" href="#spotifyUnico">Escuchar el álbum aquí</a>
+    <button class="btn btn-ghost" id="heroPlay" type="button">▶ Escuchar el álbum aquí</button>
+    <a class="btn btn-ghost btn-spotify" href="#spotifyUnico">Escuchar en Spotify</a>
   </div>
   <p class="hero-scroll">Desciende por las raíces</p>
 </section>
@@ -594,13 +598,14 @@
     <div class="sec-head">
       <span class="num">Cartografía viva</span>
       <h2>El mapa de las raíces y las migraciones</h2>
-      <p>No es un mapa turístico ni una lección de historia: es la geografía emocional del álbum, trazada sobre una carta antigua —pergamino envejecido y grabado, con la península ibérica, Bretaña, Italia, el norte de África y el Atlántico abierto hacia Cuba—. Sobre esa carta se mueven las rutas y laten los territorios. Elige un territorio, o toca un título sobre el mapa, y descubre qué canciones nacen de él.</p>
+      <p>No es un mapa turístico ni una lección de historia: es la geografía emocional del álbum, dibujada como las cartas de los antiguos navegantes y exploradores. Cada ruta es un ir y venir —una despedida, un regreso, una lengua que cruza el mar— y cada territorio guarda las canciones que nacieron de él. Elige un territorio, o toca un título sobre el mapa, y descubre qué música guarda.</p>
       <div class="rule"></div>
     </div>
     <div class="map-stage">
       <img class="map-bg" src="assets/mapa-antiguo.jpg" alt="" />
       <svg id="mapSvg" viewBox="0 0 1000 319" role="group" aria-label="Mapa artístico de conexiones entre Bretaña, Portugal, España, el norte de África, Italia y Cuba"></svg>
     </div>
+    <p class="uni-hint">Toca un territorio en el mapa para ver las canciones que nacen de él.</p>
     <div class="map-panel" id="mapPanel" aria-live="polite"></div>
   </div>
 </section>
@@ -1038,14 +1043,14 @@ var placeEls = [];
     {t:"Nova Ancestralia", s:11, x:805, y:42, size:19, anchor:"middle"},
     {t:"Anaoudek", s:7, x:345, y:108, size:18, anchor:"middle"},
     {t:"Mareas cruzadas", s:2, x:140, y:100, size:18, anchor:"middle"},
-    {t:"Praias de mil areias", s:8, x:230, y:258, size:17, anchor:"middle", t2:"/ Iroise"},
+    {t:"Praias de mil areias", s:8, x:232, y:124, size:17, anchor:"middle", t2:"/ Iroise"},
     {t:"La línea de la vida", s:3, x:700, y:84, size:18, anchor:"middle"},
     {t:"Maletas de cartón", s:6, x:468, y:152, size:17, anchor:"middle"},
     {t:"Racó de món", s:4, x:535, y:170, size:17, anchor:"middle"},
     {t:"Ha da passa' 'a nuttata", s:5, x:822, y:112, size:17, anchor:"middle"},
     {t:"Aljamía", s:1, x:450, y:257, size:19, anchor:"middle"},
-    {t:"S'esvaeix", s:10, x:600, y:262, size:17, anchor:"middle"},
-    {t:"Frases de agua y sal", s:9, x:140, y:302, size:18, anchor:"middle"}
+    {t:"S'esvaeix", s:10, x:620, y:234, size:17, anchor:"middle"},
+    {t:"Frases de agua y sal", s:9, x:230, y:258, size:18, anchor:"middle"}
   ];
   TITLES.forEach(function(L){
     var t = el("text",{x:L.x, y:L.y, "text-anchor":L.anchor, "class":"map-song", "font-size":L.size, tabindex:"0", role:"button",
@@ -1365,7 +1370,6 @@ if(!reduced) requestAnimationFrame(pulseLoop);
    The page opens at the top, on the hero with the emblem. */
 openSong(0, false);
 playTrack(0, false);
-openPlace(2, false);
 if(!location.hash){
   try{ window.scrollTo({top:0, left:0, behavior:"instant"}); }
   catch(e){ window.scrollTo(0,0); }
